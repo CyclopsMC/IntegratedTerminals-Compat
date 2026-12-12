@@ -1,5 +1,5 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'net.darkhax.curseforgegradle' version '1.1.28'
 	id 'com.github.kt3k.coveralls' version '2.8.2'
     id 'com.diffplug.spotless' version '7.2.1'
@@ -79,6 +79,7 @@ repositories {
             username = project.findProperty("gpr.user") ?: System.getenv("MAVEN_USERNAME") ?: System.getenv("GITHUB_USER")
             password = project.findProperty("gpr.key") ?: System.getenv("MAVEN_KEY") ?: System.getenv("GITHUB_TOKEN")
         }
+        content { includeGroupAndSubgroups('org.cyclops') }
     }
     maven {
         name 'Blame Jared'
@@ -172,14 +173,18 @@ dependencies {
     }
 
     implementation("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/jenkins/
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-neoforge:${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
+        transitive = false
+    }
 
     implementation("top.theillusivec4.curios:curios-neoforge:${project.curios_version}:api") // https://maven.theillusivec4.top/top/theillusivec4/curios/curios-neoforge/
 
     //compileOnly("dev.emi:emi-neoforge:${emi_version}") // https://maven.terraformersmc.com/releases/dev/emi/emi-neoforge
 
     compileOnly("me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}") // https://maven.shedaniel.me/me/shedaniel/RoughlyEnoughItems-neoforge/ or just look on CurseForge by modloader and MC version...
-    implementation("me.shedaniel.cloth:cloth-config-neoforge:$cloth_config_version"); // https://maven.shedaniel.me/me/shedaniel/cloth/cloth-config-neoforge/
-    implementation("dev.architectury:architectury-neoforge:$architectury_version"); // https://maven.shedaniel.me/dev/architectury/architectury-neoforge/
+    // TODO: back to implementation once Cloth Config and Architectury support the current Minecraft version
+    compileOnly("me.shedaniel.cloth:cloth-config-neoforge:$cloth_config_version"); // https://maven.shedaniel.me/me/shedaniel/cloth/cloth-config-neoforge/
+    compileOnly("dev.architectury:architectury-neoforge:$architectury_version"); // https://maven.shedaniel.me/dev/architectury/architectury-neoforge/
 }
 
 neoForge {
