@@ -86,10 +86,6 @@ repositories {
         url 'https://maven.blamejared.com/'
     }
     maven {
-        name "Curios"
-        url "https://maven.theillusivec4.top/"
-    }
-    maven {
         name 'jared'
         url 'https://maven.blamejared.com/'
     }
@@ -176,8 +172,6 @@ dependencies {
     runtimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-neoforge:${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
         transitive = false
     }
-
-    implementation("top.theillusivec4.curios:curios-neoforge:${project.curios_version}:api") // https://maven.theillusivec4.top/top/theillusivec4/curios/curios-neoforge/
 
     //compileOnly("dev.emi:emi-neoforge:${emi_version}") // https://maven.terraformersmc.com/releases/dev/emi/emi-neoforge
 
