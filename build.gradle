@@ -168,8 +168,9 @@ dependencies {
         transitive = false
     }
 
-    implementation("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/jenkins/
-    runtimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-neoforge:${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
+    // TODO: restore to implementation once JEI supports Minecraft 26.4.1
+    compileOnly("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/jenkins/
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
         transitive = false
     }
 
